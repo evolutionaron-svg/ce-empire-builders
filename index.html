@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>CE | Empire Builders — Fabrício</title>
+<meta name="description" content="Mentalidade, negócios digitais e silêncio produtivo. Método, estratégia e o eBook Mentalidade Rica vs Mentalidade Pobre.">
+<meta name="theme-color" content="#000000">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="CE | Empire Builders — Fabrício">
+<meta property="og:description" content="Mentalidade, negócios digitais e silêncio produtivo. Silêncio agora. Resultado depois.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CE | Empire Builders — Fabrício">
+<meta name="twitter:description" content="Mentalidade, negócios digitais e silêncio produtivo.">
+<meta name="twitter:image" content="og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-weight='800' font-size='55' fill='white' text-anchor='middle'%3ECE%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-weight='800' font-size='55' fill='white' text-anchor='middle'%3ECE%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --white:#fafafa;
+    --gray:#6b6b6b;
+    --gray-2:#3a3a3a;
+    --gray-3:#9a9a9a;
+    --line: rgba(255,255,255,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{background:var(--black);}
+  body{background:var(--black); color:var(--white); font-family:'Inter',sans-serif; overflow-x:hidden;}
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:50;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:480px; margin:0 auto;}
+  .eyebrow{font-size:10.5px; letter-spacing:4px; color:var(--gray); text-transform:uppercase;}
+
+  /* ---- HERO ---- */
+  .hero{
+    min-height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:40px 24px; position:relative;
+  }
+  .hero .eyebrow{margin-bottom:22px;}
+  .hero h1{font-family:'Bebas Neue',sans-serif; font-size:19vw; line-height:0.82; letter-spacing:1px;}
+  .hero h1 span{display:block;}
+  .hero .sub{margin-top:26px; font-size:13.5px; color:var(--gray); max-width:270px; line-height:1.6;}
+  .hero .mark{margin-top:34px; width:38px; height:1px; background:var(--white);}
+  .scroll-cue{
+    position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+    font-size:10px; letter-spacing:3px; color:var(--gray); text-transform:uppercase;
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,6px);}}
+
+  .section{padding:64px 26px; position:relative;}
+  .section-head{margin-bottom:34px;}
+  .section-head .eyebrow{margin-bottom:8px;}
+  .section-head h3{font-family:'Instrument Serif', serif; font-style:italic; font-weight:400; font-size:26px;}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity 700ms ease, transform 700ms ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---- Q&A ---- */
+  .qlist{border-top:1px solid var(--line);}
+  .qitem{padding:24px 0; border-bottom:1px solid var(--line);}
+  .qitem .n{font-size:11px; color:var(--gray-2);}
+  .qitem .q{
+    font-family:'Bebas Neue',sans-serif; font-size:6.6vw; line-height:1.05;
+    letter-spacing:0.3px; margin:6px 0 10px;
+  }
+  .qitem .a{font-size:13.5px; line-height:1.6; color:var(--gray-3); max-width:340px;}
+
+  /* ---- METHOD ---- */
+  .method-item{display:flex; gap:18px; padding:24px 0; border-bottom:1px solid var(--line);}
+  .method-item:first-child{border-top:1px solid var(--line);}
+  .method-item .mn{font-family:'Bebas Neue',sans-serif; font-size:11vw; line-height:0.85; color:var(--gray-2); flex-shrink:0; width:64px;}
+  .method-item .mtext h4{font-size:14.5px; letter-spacing:1.5px; margin-bottom:6px; text-transform:uppercase;}
+  .method-item .mtext p{font-size:13px; color:var(--gray); line-height:1.55; max-width:270px;}
+
+  /* ---- INVEST DIAGRAMS ---- */
+  .diagram{border:1px solid var(--line); padding:24px 20px 20px; margin-bottom:22px;}
+  .diagram-label{font-size:10.5px; letter-spacing:2px; text-transform:uppercase; color:var(--gray); margin-bottom:16px;}
+  .diagram svg{width:100%; height:auto; display:block;}
+  .diagram-cap{font-size:12.5px; color:var(--gray-3); line-height:1.55; margin-top:16px;}
+  .diagram-cap b{color:var(--white); font-weight:600;}
+  .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px;}
+  .legend-item{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--gray-3);}
+  .legend-item i{width:9px; height:9px; display:inline-block; flex-shrink:0;}
+  .disclaimer{font-size:10.5px; color:var(--gray-2); margin-top:8px; line-height:1.5;}
+
+  /* ---- REGISTRO (feed, sem loop) ---- */
+  .feed-shell{border:1px solid var(--line); background:#050505;}
+  .feed-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line);}
+  .dot{width:6px; height:6px; border-radius:50%; background:#e8483a; animation: pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .feed-bar span{font-size:10px; letter-spacing:2.5px; color:var(--gray); text-transform:uppercase;}
+  .feed-window{
+    height:280px; overflow:hidden; position:relative;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  }
+  .feed-track{
+    display:flex; flex-direction:column;
+    animation: scrollFeed 34s linear infinite;
+  }
+  .feed-track:hover{animation-play-state:paused;}
+  @keyframes scrollFeed{
+    from{transform:translateY(0);}
+    to{transform:translateY(-50%);}
+  }
+  .feed-line{
+    padding:16px 18px; font-family:'Instrument Serif', serif; font-style:italic;
+    font-size:16.5px; line-height:1.4; border-bottom:1px solid var(--line);
+  }
+  .feed-line:last-child{border-bottom:none;}
+
+  .share-btn{
+    width:100%; padding:15px 18px; margin-top:12px;
+    background:transparent; border:1px solid var(--line); color:var(--gray-3);
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; letter-spacing:0.5px;
+    text-transform:uppercase; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .share-btn:active{border-color:var(--white); color:var(--white);}
+  .share-btn svg{width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:1.6;}
+
+  .signature{display:flex; flex-direction:column; align-items:center; margin-bottom:22px;}
+  .signature svg{width:150px; height:auto; opacity:0.85;}
+  .signature-cap{font-size:10px; letter-spacing:2px; color:var(--gray-2); text-transform:uppercase; margin-top:8px;}
+
+  /* ---- POSITIONING ---- */
+  .pos-lead{font-family:'Instrument Serif', serif; font-style:italic; font-size:22px; line-height:1.35; margin-bottom:30px;}
+  .pos-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .pos-col .eyebrow{margin-bottom:12px;}
+  .pos-col ul{list-style:none;}
+  .pos-col li{font-size:12.5px; line-height:1.6; color:var(--gray); padding:8px 0; border-top:1px solid var(--line);}
+  .pos-col.is li{color:var(--white);}
+
+  /* ---- LINKS ---- */
+  .links{padding:70px 22px 40px;}
+  .links .group-label{font-size:10.5px; letter-spacing:3px; text-transform:uppercase; color:var(--gray); margin:0 0 14px 2px;}
+  a.link{
+    display:flex; align-items:center; gap:14px; width:100%; padding:19px 18px;
+    background:var(--black); border:1.5px solid var(--white); color:var(--white);
+    text-decoration:none; font-size:14.5px; font-weight:600; letter-spacing:0.2px; margin-bottom:12px;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  a.link:active{background:var(--white); color:var(--black);}
+  a.link:active .link-sub{color:rgba(0,0,0,0.6);}
+  a.link:active .icon,a.link:active .arrow{color:var(--black);}
+  a.link.primary{background:var(--white); color:var(--black);}
+  a.link.primary .link-sub{color:rgba(0,0,0,0.6);}
+  a.link.primary .icon,a.link.primary .arrow{color:var(--black);}
+  a.link.primary:active{background:var(--black); color:var(--white);}
+  a.link.primary:active .link-sub{color:rgba(255,255,255,0.6);}
+  a.link.primary:active .icon,a.link.primary:active .arrow{color:var(--white);}
+  .icon{width:19px; height:19px; flex-shrink:0; color:var(--white);}
+  .icon svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.6;}
+  .link-text{flex:1;}
+  .link-title{display:block;}
+  .link-sub{display:block; font-size:11px; color:var(--gray); margin-top:3px; font-weight:400;}
+  .arrow{font-size:16px; color:var(--white);}
+  .locked{display:flex; align-items:center; gap:14px; width:100%; padding:19px 18px; border:1.5px dashed var(--line); margin-bottom:12px;}
+  .locked .icon,.locked .arrow{color:var(--gray);}
+  .locked .link-title{color:var(--gray);}
+  .locked .link-sub{color:#4a4a4a;}
+
+  footer{text-align:center; padding:20px 24px 50px;}
+  footer .rule{width:24px;height:1px;background:var(--line);margin:0 auto 16px;}
+  footer p{font-size:10.5px; color:var(--gray); letter-spacing:0.4px;}
+  footer a{color:var(--white); text-decoration:none; border-bottom:1px solid var(--gray);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Caminho do Empresário</div>
+    <h1><span>CE</span><span>EMPIRE</span><span>BUILDERS</span></h1>
+    <p class="sub">Mentalidade, negócios digitais e silêncio produtivo. Fabrício.</p>
+    <div class="mark"></div>
+    <div class="scroll-cue">role para baixo</div>
+  </section>
+
+  <!-- 001 — PERGUNTAS E RESPOSTAS -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">001 — Reflexão</div>
+      <h3>As perguntas que eu mesmo respondi.</h3>
+    </div>
+    <div class="qlist">
+      <div class="qitem">
+        <span class="n">01</span>
+        <p class="q">Quem sou eu?</p>
+        <p class="a">Alguém que decidiu documentar o processo antes de ter permissão pra isso. Não comecei pronto — comecei disposto.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">02</span>
+        <p class="q">O que eu quero passar?</p>
+        <p class="a">Que resultado não é sorte. É acúmulo de decisões pequenas, repetidas em silêncio, todos os dias.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">03</span>
+        <p class="q">O que afasta as pessoas do sucesso?</p>
+        <p class="a">A pressa por resultado sem aceitar o tempo do processo. Todo mundo quer o topo — poucos aceitam a escada.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">04</span>
+        <p class="q">O que falta pra você evoluir?</p>
+        <p class="a">Na maioria das vezes, não é mais informação. É menos desculpa e mais repetição.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">05</span>
+        <p class="q">Quanto tempo mais você vai esperar o momento certo?</p>
+        <p class="a">O momento certo não chega pronto — ele é construído enquanto você age sem ele.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">06</span>
+        <p class="q">O que você faria se ninguém estivesse vendo?</p>
+        <p class="a">Se a resposta for diferente da que você faz sendo visto, você não tem disciplina — tem plateia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 002 — MÉTODO -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">002 — Estrutura</div>
+      <h3>O método por trás do silêncio.</h3>
+    </div>
+    <div>
+      <div class="method-item"><div class="mn">01</div><div class="mtext"><h4>Silêncio</h4><p>Construir sem precisar provar nada a ninguém antes da hora.</p></div></div>
+      <div class="method-item"><div class="mn">02</div><div class="mtext"><h4>Execução</h4><p>Ideia sem ação é só entretenimento. Execução é o que separa quem fala de quem faz.</p></div></div>
+      <div class="method-item"><div class="mn">03</div><div class="mtext"><h4>Consistência</h4><p>Conteúdo é a ponte. O produto — e o resultado — é o destino.</p></div></div>
+      <div class="method-item"><div class="mn">04</div><div class="mtext"><h4>Capital</h4><p>Todo real investido hoje é uma pergunta sobre quem você quer ser daqui a 5 anos.</p></div></div>
+      <div class="method-item"><div class="mn">05</div><div class="mtext"><h4>Propósito</h4><p>Adversidade não é o fim da história. É o parágrafo antes do resultado.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 003 — DIAGRAMAS DE INVESTIMENTO -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">003 — Educação financeira</div>
+      <h3>Estratégias de investir, em desenho.</h3>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Juros compostos vs. aporte simples</div>
+      <svg viewBox="0 0 300 170" fill="none">
+        <line x1="20" y1="10" x2="20" y2="150" stroke="#3a3a3a" stroke-width="1"/>
+        <line x1="20" y1="150" x2="290" y2="150" stroke="#3a3a3a" stroke-width="1"/>
+        <path d="M20,150 L290,90" stroke="#6b6b6b" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <path d="M20,150 C 100,145 180,120 290,20" stroke="#fafafa" stroke-width="2"/>
+        <circle cx="290" cy="20" r="3" fill="#fafafa"/>
+        <circle cx="290" cy="90" r="3" fill="#6b6b6b"/>
+        <text x="24" y="30" fill="#fafafa" font-size="9" font-family="Inter">Patrimônio</text>
+        <text x="240" y="163" fill="#6b6b6b" font-size="9" font-family="Inter">Tempo</text>
+      </svg>
+      <div class="legend">
+        <div class="legend-item"><i style="background:#fafafa;"></i>Com juros compostos</div>
+        <div class="legend-item"><i style="background:#6b6b6b;"></i>Só guardando</div>
+      </div>
+      <p class="diagram-cap">A diferença entre as duas linhas não é o quanto você guarda. É <b>o tempo que o dinheiro fica trabalhando</b> antes de você precisar dele.</p>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Pirâmide de risco</div>
+      <svg viewBox="0 0 300 190" fill="none">
+        <polygon points="150,10 190,55 110,55" fill="#fafafa"/>
+        <polygon points="110,55 190,55 220,100 80,100" fill="#9a9a9a"/>
+        <polygon points="80,100 220,100 250,145 50,145" fill="#4a4a4a"/>
+        <polygon points="50,145 250,145 280,185 20,185" fill="#1c1c1c" stroke="#3a3a3a" stroke-width="1"/>
+        <text x="150" y="35" fill="#000" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">ALTA VOLAT.</text>
+        <text x="150" y="80" fill="#000" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">AÇÕES / FUNDOS</text>
+        <text x="150" y="125" fill="#fafafa" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">RENDA FIXA</text>
+        <text x="150" y="168" fill="#fafafa" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">RESERVA DE EMERGÊNCIA</text>
+      </svg>
+      <p class="diagram-cap">A base sustenta o topo. <b>Sem reserva, qualquer volatilidade lá em cima vira desespero.</b> Constrói de baixo pra cima — sempre.</p>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Como eu penso a alocação</div>
+      <svg viewBox="0 0 300 60" fill="none">
+        <rect x="0" y="15" width="60" height="30" fill="#1c1c1c" stroke="#3a3a3a"/>
+        <rect x="60" y="15" width="120" height="30" fill="#4a4a4a"/>
+        <rect x="180" y="15" width="90" height="30" fill="#9a9a9a"/>
+        <rect x="270" y="15" width="30" height="30" fill="#fafafa"/>
+      </svg>
+      <div class="legend">
+        <div class="legend-item"><i style="background:#1c1c1c;border:1px solid #3a3a3a;"></i>Reserva — 20%</div>
+        <div class="legend-item"><i style="background:#4a4a4a;"></i>Renda fixa — 40%</div>
+        <div class="legend-item"><i style="background:#9a9a9a;"></i>Renda variável — 30%</div>
+        <div class="legend-item"><i style="background:#fafafa;"></i>Aprender — 10%</div>
+      </div>
+      <p class="diagram-cap">Uma referência simples, não uma regra fixa. <b>O primeiro investimento sempre é em conhecimento</b> — o resto se ajusta ao seu momento.</p>
+      <p class="disclaimer">Conteúdo educacional. Não é recomendação de investimento.</p>
+    </div>
+  </section>
+
+  <!-- 004 — DESENHOS ESTRATÉGICOS -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">004 — Estratégia</div>
+      <h3>Como eu penso o negócio, em desenho.</h3>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Funil de atenção até oferta</div>
+      <svg viewBox="0 0 300 190" fill="none">
+        <polygon points="20,10 280,10 240,55 60,55" fill="#1c1c1c"/>
+        <polygon points="60,55 240,55 210,100 90,100" fill="#4a4a4a"/>
+        <polygon points="90,100 210,100 180,145 120,145" fill="#9a9a9a"/>
+        <polygon points="120,145 180,145 165,185 135,185" fill="#fafafa"/>
+        <text x="150" y="36" fill="#fafafa" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">ATENÇÃO</text>
+        <text x="150" y="81" fill="#fafafa" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">CONEXÃO</text>
+        <text x="150" y="126" fill="#000" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">CONFIANÇA</text>
+        <text x="150" y="169" fill="#000" font-size="8" font-family="Inter" font-weight="700" text-anchor="middle">OFERTA</text>
+      </svg>
+      <p class="diagram-cap">Ninguém compra de quem não confia. <b>A oferta só funciona depois que atenção e conexão já aconteceram</b> — pular etapa é o motivo de 90% dos "não deu certo".</p>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Ciclo de execução</div>
+      <svg viewBox="0 0 300 210" fill="none">
+        <circle cx="150" cy="105" r="72" stroke="#3a3a3a" stroke-width="1" stroke-dasharray="3 5"/>
+        <polygon points="214,80 208,68 222,71" fill="#6b6b6b"/>
+        <polygon points="180,172 192,172 186,184" fill="#6b6b6b"/>
+        <polygon points="86,130 78,140 74,126" fill="#6b6b6b"/>
+        <polygon points="120,38 108,38 114,26" fill="#6b6b6b"/>
+        <circle cx="150" cy="33" r="16" fill="#fafafa"/>
+        <text x="150" y="37" fill="#000" font-size="8" font-family="Inter" font-weight="700" text-anchor="middle">IDEIA</text>
+        <circle cx="222" cy="105" r="16" fill="#9a9a9a"/>
+        <text x="222" y="109" fill="#000" font-size="7.5" font-family="Inter" font-weight="700" text-anchor="middle">AÇÃO</text>
+        <circle cx="150" cy="177" r="16" fill="#4a4a4a"/>
+        <text x="150" y="181" fill="#fafafa" font-size="7.5" font-family="Inter" font-weight="700" text-anchor="middle">AJUSTE</text>
+        <circle cx="78" cy="105" r="16" fill="#1c1c1c"/>
+        <text x="78" y="109" fill="#fafafa" font-size="6.8" font-family="Inter" font-weight="700" text-anchor="middle">RESULTADO</text>
+      </svg>
+      <p class="diagram-cap">Resultado não é uma etapa — é um ciclo. <b>Quem para depois do erro, para antes do resultado.</b></p>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Consistência vs. motivação</div>
+      <svg viewBox="0 0 300 160" fill="none">
+        <line x1="20" y1="10" x2="20" y2="140" stroke="#3a3a3a" stroke-width="1"/>
+        <line x1="20" y1="140" x2="290" y2="140" stroke="#3a3a3a" stroke-width="1"/>
+        <path d="M20,90 L55,40 L80,110 L115,55 L145,120 L180,70 L205,130 L240,95 L270,135" stroke="#6b6b6b" stroke-width="1.5"/>
+        <path d="M20,120 C 100,110 200,60 285,35" stroke="#fafafa" stroke-width="2"/>
+        <circle cx="285" cy="35" r="3" fill="#fafafa"/>
+        <circle cx="270" cy="135" r="3" fill="#6b6b6b"/>
+      </svg>
+      <div class="legend">
+        <div class="legend-item"><i style="background:#fafafa;"></i>Consistência</div>
+        <div class="legend-item"><i style="background:#6b6b6b;"></i>Motivação</div>
+      </div>
+      <p class="diagram-cap">Motivação é pico e queda. <b>Consistência é a linha que sobe devagar</b> — e é ela que sustenta o negócio nos dias ruins.</p>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-label">Matriz importante x urgente</div>
+      <svg viewBox="0 0 300 220" fill="none">
+        <rect x="10" y="10" width="140" height="100" fill="#4a4a4a"/>
+        <rect x="150" y="10" width="140" height="100" fill="#fafafa"/>
+        <rect x="10" y="110" width="140" height="100" fill="#1c1c1c" stroke="#3a3a3a"/>
+        <rect x="150" y="110" width="140" height="100" fill="#9a9a9a"/>
+        <text x="80" y="64" fill="#fafafa" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">AGENDAR</text>
+        <text x="220" y="64" fill="#000" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">FAZER AGORA</text>
+        <text x="80" y="164" fill="#6b6b6b" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">ELIMINAR</text>
+        <text x="220" y="164" fill="#000" font-size="8.5" font-family="Inter" font-weight="700" text-anchor="middle">DELEGAR</text>
+      </svg>
+      <p class="diagram-cap">Nem tudo que é urgente é importante. <b>Quem só apaga incêndio nunca constrói</b> — reserve tempo pro que importa antes que vire urgente.</p>
+    </div>
+  </section>
+
+  <!-- 005 — REGISTRO (sem loop) -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">005 — Registro</div>
+      <h3>O que fica passando na minha cabeça.</h3>
+    </div>
+    <div class="feed-shell">
+      <div class="feed-bar"><span class="dot"></span><span>Notas</span></div>
+      <div class="feed-window">
+        <div class="feed-track">
+          <div class="feed-line">Resultado não faz barulho antes de aparecer.</div>
+          <div class="feed-line">Você não tem plano B porque nunca comprometeu o plano A.</div>
+          <div class="feed-line">Quem posta todo dia e não executa só está documentando a estagnação.</div>
+          <div class="feed-line">Disciplina é a única resposta que ninguém quer ouvir.</div>
+          <div class="feed-line">O mercado não paga esforço. Paga entrega.</div>
+          <div class="feed-line">Fé sem ação é só ansiedade disfarçada de paciência.</div>
+          <div class="feed-line">Todo mundo quer o resultado. Poucos querem o processo invisível.</div>
+          <div class="feed-line">Investir é decidir hoje quem você vai ser daqui a 5 anos.</div>
+          <div class="feed-line">A dor da disciplina pesa gramas. A dor do arrependimento pesa toneladas.</div>
+          <div class="feed-line">O algoritmo recompensa consistência. A vida também.</div>
+          <div class="feed-line">Silêncio agora. Resultado depois.</div>
+          <div class="feed-line">Resultado não faz barulho antes de aparecer.</div>
+          <div class="feed-line">Você não tem plano B porque nunca comprometeu o plano A.</div>
+          <div class="feed-line">Quem posta todo dia e não executa só está documentando a estagnação.</div>
+          <div class="feed-line">Disciplina é a única resposta que ninguém quer ouvir.</div>
+          <div class="feed-line">O mercado não paga esforço. Paga entrega.</div>
+          <div class="feed-line">Fé sem ação é só ansiedade disfarçada de paciência.</div>
+          <div class="feed-line">Todo mundo quer o resultado. Poucos querem o processo invisível.</div>
+          <div class="feed-line">Investir é decidir hoje quem você vai ser daqui a 5 anos.</div>
+          <div class="feed-line">A dor da disciplina pesa gramas. A dor do arrependimento pesa toneladas.</div>
+          <div class="feed-line">O algoritmo recompensa consistência. A vida também.</div>
+          <div class="feed-line">Silêncio agora. Resultado depois.</div>
+        </div>
+      </div>
+    </div>
+    <button class="share-btn" onclick="shareQuote()">
+      <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.7l7.6-4.4M8.2 13.3l7.6 4.4"/></svg>
+      Compartilhar uma frase
+    </button>
+  </section>
+
+  <!-- 006 — POSICIONAMENTO -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">006 — Posicionamento</div>
+      <h3>Isso aqui não é conteúdo motivacional.</h3>
+    </div>
+    <p class="pos-lead">É registro de processo. De alguém que decidiu construir antes de anunciar.</p>
+    <div class="pos-grid">
+      <div class="pos-col is">
+        <div class="eyebrow">É pra você que</div>
+        <ul>
+          <li>Constrói algo sozinho, sem atalho</li>
+          <li>Prefere errar em silêncio do que acertar por sorte</li>
+          <li>Entende que resultado é consequência, não coincidência</li>
+        </ul>
+      </div>
+      <div class="pos-col">
+        <div class="eyebrow">Não é pra quem</div>
+        <ul>
+          <li>Busca fórmula pronta</li>
+          <li>Quer resultado em 30 dias sem executar nada</li>
+          <li>Confunde motivação com ação</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 007 — FAQ DO EBOOK -->
+  <section class="section reveal">
+    <div class="section-head">
+      <div class="eyebrow">007 — Antes de decidir</div>
+      <h3>Perguntas sobre o eBook.</h3>
+    </div>
+    <div class="qlist">
+      <div class="qitem">
+        <span class="n">01</span>
+        <p class="q">Pra quem é?</p>
+        <p class="a">Pra quem ainda não decidiu construir, mas sente que precisa. Não exige experiência anterior.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">02</span>
+        <p class="q">Como recebo o acesso?</p>
+        <p class="a">Na hora. O link chega direto após a confirmação do pagamento, pela Kiwify.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">03</span>
+        <p class="q">Funciona pra qualquer área?</p>
+        <p class="a">Sim. Mentalidade vem antes do nicho — os princípios valem pra quem empreende em qualquer frente.</p>
+      </div>
+      <div class="qitem">
+        <span class="n">04</span>
+        <p class="q">Quanto tempo leva pra aplicar?</p>
+        <p class="a">É direto. Dá pra ler numa tarde e começar a aplicar no mesmo dia.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="links">
+    <div class="group-label">Redes</div>
+    <a class="link" href="https://www.instagram.com/ce__empire_builders" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></span>
+      <span class="link-text"><span class="link-title">Instagram</span><span class="link-sub">@ce__empire_builders</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://www.tiktok.com/@caminho_do_empresario" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M14 3v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5 5"/></svg></span>
+      <span class="link-text"><span class="link-title">TikTok</span><span class="link-sub">@caminho_do_empresario</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://www.youtube.com/@caminhodoempresario" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5v-5z" fill="currentColor" stroke="none"/></svg></span>
+      <span class="link-text"><span class="link-title">YouTube</span><span class="link-sub">@caminhodoempresario</span></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="group-label" style="margin-top:30px;">Comece por aqui</div>
+    <a class="link primary" href="https://pay.kiwify.com.br/sT0ofjC" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 19.5V6a2 2 0 0 1 2-2h9l5 5v10.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 11h8M8 15h5"/></svg></span>
+      <span class="link-text"><span class="link-title">eBook: Mentalidade Rica vs Mentalidade Pobre</span><span class="link-sub">Acesso imediato — Kiwify</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://wa.me/5551999368805?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20digitais" target="_blank" rel="noopener">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 21l1.65-4.95A9 9 0 1 1 8.05 19.35L3 21z"/><path d="M8.5 9.5c0 3.5 3 6.5 6.5 6.5.7 0 1-.3 1-1v-1.2c0-.3-.2-.5-.5-.6l-2-.6c-.3-.1-.5 0-.7.2l-.5.6c-1-.5-1.8-1.3-2.3-2.3l.6-.5c.2-.2.3-.4.2-.7l-.6-2c-.1-.3-.3-.5-.6-.5H8.5"/></svg></span>
+      <span class="link-text"><span class="link-title">Serviços Digitais</span><span class="link-sub">Gestão de redes · edição · atendimento — WhatsApp</span></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <div class="group-label" style="margin-top:30px;">Em breve</div>
+    <div class="locked">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
+      <span class="link-text"><span class="link-title">Área Exclusiva</span><span class="link-sub">Conteúdo liberado em breve</span></span>
+    </div>
+  </div>
+
+  <footer>
+    <div class="signature">
+      <svg viewBox="0 0 200 70" fill="none">
+        <path d="M15,45 C 20,20 30,15 35,35 C 38,45 40,50 45,40 C 50,28 55,15 60,30 C 63,40 65,48 70,45 C 78,40 82,20 90,25 C 98,30 95,48 105,45 C 115,42 118,25 128,22 C 140,18 150,35 165,28" stroke="#fafafa" stroke-width="1.8" stroke-linecap="round"/>
+        <line x1="15" y1="55" x2="175" y2="55" stroke="#3a3a3a" stroke-width="1"/>
+      </svg>
+      <div class="signature-cap">Fabrício — CE</div>
+    </div>
+    <div class="rule"></div>
+    <p>Contato: <a href="mailto:Evolutionaron@gmail.com">Evolutionaron@gmail.com</a></p>
+  </footer>
+
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:0.15});
+  reveals.forEach(el=>io.observe(el));
+
+  const quotes = [
+    "Resultado não faz barulho antes de aparecer.",
+    "Você não tem plano B porque nunca comprometeu o plano A.",
+    "Disciplina é a única resposta que ninguém quer ouvir.",
+    "O mercado não paga esforço. Paga entrega.",
+    "Fé sem ação é só ansiedade disfarçada de paciência.",
+    "Investir é decidir hoje quem você vai ser daqui a 5 anos.",
+    "A dor da disciplina pesa gramas. A dor do arrependimento pesa toneladas.",
+    "Silêncio agora. Resultado depois."
+  ];
+  function shareQuote(){
+    const text = quotes[Math.floor(Math.random()*quotes.length)] + "\n\n— CE | Empire Builders";
+    if(navigator.share){
+      navigator.share({ text }).catch(()=>{});
+    } else {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    }
+  }
+</script>
+</body>
+</html>
